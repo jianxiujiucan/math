@@ -48,12 +48,10 @@ const active = computed(() => {
 .bottom-tabs {
   position: fixed;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
   z-index: 20;
   display: flex;
   width: 100%;
-  max-width: 3.75rem;
   border-top: 0.01rem solid rgba(63, 115, 146, 0.08);
   background: var(--m-cream);
   box-shadow: 0 -0.04rem 0.16rem rgba(51, 71, 91, 0.06);

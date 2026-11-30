@@ -121,7 +121,7 @@ function start() {
       </label>
     </div>
 
-    <button class="primary-btn start-btn" @click="start">开始挑战 →</button>
+    <button class="primary-btn start-btn" @click="start">开始挑战</button>
   </div>
 </template>
 

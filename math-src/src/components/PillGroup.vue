@@ -60,7 +60,7 @@ const emit = defineEmits<{
   background: #fff;
   color: var(--m-text-sub);
   border-radius: 0.2rem;
-  padding: 0.08rem 0.14rem;
+  padding: 0.08rem 0.24rem;
   font-size: 0.14rem;
   cursor: pointer;
   transition: all 0.15s ease;

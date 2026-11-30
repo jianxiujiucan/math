@@ -307,7 +307,6 @@ onMounted(load);
 
 .user-card {
   position: relative;
-  text-align: center;
 }
 
 .logout-btn {
@@ -382,7 +381,7 @@ onMounted(load);
 }
 
 .nickname-input {
-  width: min(2.2rem, 55vw);
+  width: 1.6rem;
   height: 0.36rem;
   padding: 0 0.12rem;
   border: 0.01rem solid #d8e7ef;
