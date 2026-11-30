@@ -75,7 +75,19 @@ jobs:
 
       - name: Build frontend
         working-directory: math-src
-        run: npm run build
+        run: npm run build -- --base=/math/
+
+      - name: Verify frontend asset paths
+        working-directory: math-src
+        run: |
+          if grep -Eq '(src|href)="/assets/' dist/index.html; then
+            echo 'Frontend assets incorrectly use the domain root; expected the /math/ base.' >&2
+            exit 1
+          fi
+          if ! grep -Eq '(src|href)="/math/assets/' dist/index.html; then
+            echo 'No /math/assets/ references found in the frontend build.' >&2
+            exit 1
+          fi
 
       - name: Install backend dependencies
         working-directory: math-server
