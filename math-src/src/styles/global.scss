@@ -81,7 +81,7 @@ body {
   position: relative;
   max-width: 3.75rem; // 设计稿全宽：小屏铺满，大屏居中
   margin: 0 auto;
-  padding: 0.18rem 0.16rem var(--m-bottom-tabs-space); // 底部给固定 Tab 栏留位
+  padding: 0.1rem 0.16rem var(--m-bottom-tabs-space); // 底部给固定 Tab 栏留位
   min-height: 100vh;
   display: flex;
   flex-direction: column;

@@ -153,9 +153,9 @@ function start() {
 @use "../styles/variables" as *;
 
 .setup-hero {
-  background: url("@/assets/img/background.png") no-repeat center;
+  background: url("@/assets/img/background2.png") no-repeat center;
   background-size: 100% auto;
-  height: 1.5rem;
+  height: 1.2rem;
 }
 
 .setup-brand {
