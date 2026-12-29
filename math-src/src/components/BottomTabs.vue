@@ -38,6 +38,7 @@ const active = computed(() => {
       :title="tab.label"
     >
       <img class="tab-icon" :src="tab.icon" :alt="tab.label" />
+      <span class="tab-label">{{ tab.label }}</span>
     </router-link>
   </nav>
 </template>
@@ -48,38 +49,54 @@ const active = computed(() => {
 .bottom-tabs {
   position: fixed;
   bottom: 0;
-  left: 0;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 20;
   display: flex;
   width: 100%;
-  border-top: 0.01rem solid rgba(63, 115, 146, 0.08);
-  background: var(--m-cream);
-  box-shadow: 0 -0.04rem 0.16rem rgba(51, 71, 91, 0.06);
+  border-top: 0.02rem solid rgba(255, 255, 255, 0.9);
+  border-radius: 0.24rem 0.24rem 0 0;
+  background: rgba(255, 254, 251, 0.94);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 -0.06rem 0.2rem rgba(119, 94, 58, 0.08);
 }
 
 .tab {
   display: flex;
   flex: 1;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0.08rem 0;
+  gap: 0.01rem;
+  padding: 0.07rem 0 0.06rem;
   text-decoration: none;
+  color: $text-muted;
 }
 
 .tab-icon {
   display: block;
   box-sizing: content-box;
-  width: 0.3rem;
-  height: 0.3rem;
+  width: 0.26rem;
+  height: 0.26rem;
   padding: 0.05rem;
   border-radius: 50%;
   opacity: 0.45;
-  transition: opacity 0.15s ease, background-color 0.15s ease;
+  transition: opacity 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.tab-label {
+  font-size: 0.09rem;
+  font-weight: 700;
 }
 
 .tab.active .tab-icon {
   background: var(--m-primary-light);
   opacity: 1;
+  transform: translateY(-0.02rem);
+}
+
+.tab.active {
+  color: $primary;
 }
 
 @media (min-width: 520px) {

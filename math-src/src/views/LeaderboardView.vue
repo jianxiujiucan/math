@@ -31,7 +31,13 @@ watch(opType, load, { immediate: true });
 </script>
 
 <template>
-  <h1>排行榜</h1>
+  <header class="page-heading">
+    <div>
+      <p>SMALL STEPS, BIG PROGRESS</p>
+      <h1>排行榜</h1>
+    </div>
+    <span aria-hidden="true">★</span>
+  </header>
   <div class="card">
     <PillGroup v-model="opType" :options="opTypeOptions" label="运算类型" />
     <p class="rule">按「平均每题用时」排名，仅正确率 ≥90% 的场次上榜</p>
@@ -57,6 +63,39 @@ watch(opType, load, { immediate: true });
 <style scoped lang="scss">
 @use "../styles/variables" as *;
 
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.08rem 0.06rem 0.16rem;
+
+  p {
+    color: $primary;
+    font-size: 0.08rem;
+    font-weight: 800;
+    letter-spacing: 0.08rem;
+  }
+
+  h1 {
+    margin: 0.02rem 0 0;
+    text-align: left;
+  }
+
+  > span {
+    display: grid;
+    place-items: center;
+    width: 0.46rem;
+    height: 0.46rem;
+    border: 0.04rem solid #fff;
+    border-radius: 50%;
+    background: $yellow;
+    color: #fff;
+    font-size: 0.22rem;
+    box-shadow: 0 0.04rem 0 #e7b43c;
+    transform: rotate(10deg);
+  }
+}
+
 .rule {
   font-size: 0.12rem;
   color: $text-muted;
@@ -74,11 +113,14 @@ watch(opType, load, { immediate: true });
   display: flex;
   align-items: center;
   gap: 0.08rem;
-  padding: 0.08rem 0.02rem;
-  border-bottom: 0.01rem solid #f5f5f5;
+  margin-bottom: 0.06rem;
+  padding: 0.09rem 0.08rem;
+  border: 0.01rem solid #f1e9dc;
+  border-radius: 0.14rem;
+  background: #fffdf8;
 
   &:last-child {
-    border-bottom: none;
+    margin-bottom: 0;
   }
 }
 
@@ -91,19 +133,21 @@ watch(opType, load, { immediate: true });
   font-size: 0.14rem;
   font-weight: 800;
   color: #fff;
+  border: 0.02rem solid #fff;
   background: #c9d4e5;
+  box-shadow: 0 0.03rem 0 rgba(119, 94, 58, 0.1);
   flex-shrink: 0;
 
   &.r1 {
-    background: #f5b942; // 金
+    background: $yellow;
   }
 
   &.r2 {
-    background: #a8b8c8; // 银
+    background: $teal;
   }
 
   &.r3 {
-    background: #d29a7b; // 铜
+    background: $coral;
   }
 }
 
@@ -120,7 +164,7 @@ watch(opType, load, { immediate: true });
   margin-left: auto;
   font-size: 0.15rem;
   font-weight: 800;
-  color: $primary;
+  color: $coral;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

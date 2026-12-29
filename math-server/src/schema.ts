@@ -99,6 +99,6 @@ export const schemaMigrationStatements: SchemaMigration[] = [
     sql: `ALTER TABLE quiz_sessions
           ADD CONSTRAINT chk_quiz_sessions_op_type
           CHECK (op_type IN ('add','sub','addsub','mul','div','muldiv','mixed'))`,
-    ignoreErrorCodes: ['ER_DUP_CONSTRAINT'],
+    ignoreErrorCodes: ['ER_DUP_CONSTRAINT', 'ER_CHECK_CONSTRAINT_DUP_NAME'],
   },
 ]

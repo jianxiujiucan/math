@@ -1,27 +1,32 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
-import { fetchSessionDetailApi } from '@/api'
-import { ApiError } from '@/api/http'
-import type { SessionDetailResponse } from '@/types/api'
-import { formatDateTime, formatDuration, formatMs, opTypeLabel } from '@/utils/format'
+import { onMounted, ref } from "vue";
+import { useRoute } from "vue-router";
+import { fetchSessionDetailApi } from "@/api";
+import { ApiError } from "@/api/http";
+import type { SessionDetailResponse } from "@/types/api";
+import {
+  formatDateTime,
+  formatDuration,
+  formatMs,
+  opTypeLabel,
+} from "@/utils/format";
 
-const route = useRoute()
+const route = useRoute();
 
-const detail = ref<SessionDetailResponse | null>(null)
-const loading = ref(true)
-const errorMsg = ref('')
+const detail = ref<SessionDetailResponse | null>(null);
+const loading = ref(true);
+const errorMsg = ref("");
 
 onMounted(async () => {
-  const id = Number(route.params.id)
+  const id = Number(route.params.id);
   try {
-    detail.value = await fetchSessionDetailApi(id)
+    detail.value = await fetchSessionDetailApi(id);
   } catch (e) {
-    errorMsg.value = e instanceof ApiError ? e.message : '加载失败，请稍后再试'
+    errorMsg.value = e instanceof ApiError ? e.message : "加载失败，请稍后再试";
   } finally {
-    loading.value = false
+    loading.value = false;
   }
-})
+});
 </script>
 
 <template>
@@ -35,14 +40,18 @@ onMounted(async () => {
     <div class="card summary-card">
       <div class="summary-score">{{ detail.session.score }} 分</div>
       <div class="summary-meta">
-        {{ opTypeLabel(detail.session.opType) }} · {{ detail.session.range }}以内 ·
-        {{ detail.session.count }}题
+        {{ opTypeLabel(detail.session.opType) }} ·
+        {{ detail.session.range }}以内 · {{ detail.session.count }}题
       </div>
       <div class="summary-meta">
-        对 {{ detail.session.correct }}/{{ detail.session.total }} 题 · 用时
-        {{ formatDuration(detail.session.durationMs) }}
+        <b
+          >对 {{ detail.session.correct }}/{{ detail.session.total }} 题 · 用时
+          {{ formatDuration(detail.session.durationMs) }}</b
+        >
       </div>
-      <div class="summary-meta time">{{ formatDateTime(detail.session.createdAt) }}</div>
+      <div class="summary-meta time">
+        {{ formatDateTime(detail.session.createdAt) }}
+      </div>
     </div>
 
     <!-- 每题明细 -->
@@ -55,23 +64,25 @@ onMounted(async () => {
         :class="{ wrong: !q.isCorrect }"
       >
         <span class="q-seq">({{ q.seq }})</span>
-        <span class="q-expr">{{ q.expr }} = <b>{{ q.userAnswer || '?' }}</b></span>
-        <span class="q-mark">{{ q.isCorrect ? '✓' : '✗' }}</span>
-        <span v-if="!q.isCorrect" class="q-answer">答案：{{ q.correctAnswer }}</span>
+        <span class="q-expr"
+          >{{ q.expr }} = <b>{{ q.userAnswer || "?" }}</b></span
+        >
+        <span class="q-mark">{{ q.isCorrect ? "✓" : "✗" }}</span>
+        <span v-if="!q.isCorrect" class="q-answer"
+          >答案：{{ q.correctAnswer }}</span
+        >
         <span class="q-time">{{ formatMs(q.timeMs) }}</span>
       </div>
     </div>
   </template>
-
-  <p class="tip"><router-link to="/profile" class="link">‹ 返回个人中心</router-link></p>
 </template>
 
 <style scoped lang="scss">
-@use '../styles/variables' as *;
+@use "../styles/variables" as *;
 
 .loading-text {
   text-align: center;
-  color: rgba(255, 255, 255, 0.85);
+  color: $text-muted;
   font-size: 0.15rem;
 }
 
@@ -86,7 +97,7 @@ onMounted(async () => {
 .summary-score {
   font-size: 0.36rem;
   font-weight: 800;
-  color: $accent-to;
+  color: $coral;
 }
 
 .summary-meta {

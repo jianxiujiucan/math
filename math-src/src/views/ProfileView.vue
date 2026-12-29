@@ -37,7 +37,15 @@ const totalPages = computed(() =>
   Math.max(1, Math.ceil(total.value / pageSize))
 );
 
-const ALL_TYPES: OpType[] = ["add", "sub", "addsub", "mul", "div", "muldiv", "mixed"];
+const ALL_TYPES: OpType[] = [
+  "add",
+  "sub",
+  "addsub",
+  "mul",
+  "div",
+  "muldiv",
+  "mixed",
+];
 
 /** 7 种类型完整表格行（无数据的类型显示 -） */
 const perTypeRows = computed(() => {
@@ -158,6 +166,7 @@ onMounted(load);
       >
         <img :src="logoutIcon" alt="" />
       </button>
+
       <div v-if="!nicknameEditing" class="username-row">
         <div class="username">{{ profile.user.username }}</div>
         <button
@@ -295,7 +304,7 @@ onMounted(load);
 
 .loading-text {
   text-align: center;
-  color: rgba(255, 255, 255, 0.85);
+  color: $text-muted;
   font-size: 0.15rem;
 }
 
@@ -307,6 +316,25 @@ onMounted(load);
 
 .user-card {
   position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(150deg, #fffefb, #fff8e8);
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 0.64rem;
+  height: 0.64rem;
+  margin: 0 auto 0.1rem;
+  border: 0.05rem solid #fff;
+  border-radius: 50%;
+  background: $teal;
+  color: #fff;
+  font-size: 0.3rem;
+  font-weight: 800;
+  box-shadow: 0 0.05rem 0 #2c9e96;
+  transform: rotate(-4deg);
 }
 
 .logout-btn {
@@ -432,6 +460,7 @@ onMounted(load);
   font-size: 0.13rem;
   color: $text-muted;
   margin-top: 0.04rem;
+  text-align: left;
 }
 
 .stat-grid {
@@ -442,6 +471,14 @@ onMounted(load);
 .stat-cell {
   flex: 1;
   text-align: center;
+
+  &:nth-child(2) .stat-num {
+    color: $coral;
+  }
+
+  &:nth-child(3) .stat-num {
+    color: $teal;
+  }
 }
 
 .stat-num {
@@ -511,7 +548,7 @@ onMounted(load);
   text-align: left;
 
   &:active {
-    background: #f7f8ff;
+    background: $primary-light;
   }
 }
 

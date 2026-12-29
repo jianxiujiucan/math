@@ -1,20 +1,25 @@
 // 设计 token：只放变量，不输出 CSS
 
-$primary: #62aae7;
-$primary-light: #e8f5fb;
-$accent-from: #e8c8d4;
-$accent-to: #a5677e;
+$primary: #33a1e8;
+$primary-light: #e7f4fc;
+$accent-from: #ffd66b;
+$accent-to: #ff8066;
 
-$text-main: #33475b;
-$text-sub: #527087;
-$text-muted: #8c9aa7;
+$text-main: #51495b;
+$text-sub: #756c7d;
+$text-muted: #a097a5;
 
-$danger: #e74c3c;
-$success: #5ba68a;
+$danger: #e66b5e;
+$success: #35ad93;
 
-$bg-gradient: #b9ddf2;
-$card-shadow: 0 0.12rem 0.28rem rgba(51, 71, 91, 0.13);
-$accent-shadow: 0 0.07rem 0.14rem rgba(63, 115, 146, 0.24);
+$yellow: #ffc84a;
+$teal: #3cbcb2;
+$purple: #9273d8;
+$coral: #ff8066;
+$bg-gradient: #fff8e9;
+$card-shadow: 0 0.06rem 0 rgba(119, 94, 58, 0.06),
+  0 0.16rem 0.32rem rgba(119, 94, 58, 0.1);
+$accent-shadow: 0 0.05rem 0 #df6752, 0 0.1rem 0.18rem rgba(223, 103, 82, 0.2);
 
 body {
   --m-bg: #fffdf2;

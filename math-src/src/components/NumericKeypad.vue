@@ -81,30 +81,43 @@ const digits = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(4, 1fr);
-  gap: 0.1rem;
-  padding: 0.08rem 0.2rem 0.14rem;
-  background: transparent;
+  gap: 0.09rem;
+  padding: 0.1rem 0.2rem 0.16rem;
+  background: rgba(255, 248, 233, 0.86);
+  backdrop-filter: blur(12px);
   box-shadow: none;
 }
 
 .key {
   min-width: 0;
-  border: none;
-  border-radius: 0.12rem;
-  background: var(--m-cream);
+  border: 0.03rem solid #fff;
+  border-radius: 0.18rem;
+  background: #fffefb;
   color: $text-main;
-  font-family: inherit;
+  font-family: "Arial Rounded MT Bold", "PingFang SC", sans-serif;
   font-size: 0.22rem;
-  font-weight: 700;
-  box-shadow: 0 0.04rem 0.08rem rgba(51, 71, 91, 0.07);
+  font-weight: 800;
+  box-shadow: 0 0.05rem 0 #e8dfd1;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
-  transition: transform 0.1s ease, background-color 0.1s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+
+  &:nth-child(3n + 1) {
+    color: $primary;
+  }
+
+  &:nth-child(3n + 2) {
+    color: $teal;
+  }
+
+  &:nth-child(3n) {
+    color: $purple;
+  }
 
   &:active:not(:disabled) {
-    transform: scale(0.96);
-    background: $primary-light;
+    transform: translateY(0.03rem);
+    box-shadow: 0 0.02rem 0 #e8dfd1;
   }
 
   &:focus-visible {
@@ -119,15 +132,17 @@ const digits = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 }
 
 .key-action {
-  background: var(--m-pink);
-  color: #e45c94;
+  background: #fff0e9;
+  color: $coral !important;
   font-size: 0.14rem;
+  box-shadow: 0 0.05rem 0 #f1c9bb;
 }
 
 .key-confirm {
-  background: $primary;
-  color: #fff;
+  background: $coral;
+  color: #fff !important;
   font-size: 0.17rem;
+  box-shadow: 0 0.05rem 0 #df6752;
 }
 
 @media (min-width: 520px) {

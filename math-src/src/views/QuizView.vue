@@ -300,8 +300,6 @@ function goHome() {
       <span>第 {{ store.state.current + 1 }} 题</span>
     </div>
 
-    <span class="decor-plus" aria-hidden="true">+</span>
-    <span class="decor-number" aria-hidden="true">8</span>
     <div class="question-line">
       <p class="question-text">{{ expr }}</p>
       <input
@@ -392,8 +390,9 @@ function goHome() {
   align-items: center;
   justify-content: center;
   gap: 0.06rem;
-  background: var(--m-cream);
-  color: $primary;
+  border: 0.02rem solid #fff;
+  background: #fff3ce;
+  color: #9b7519;
   font-size: 0.14rem;
   font-weight: 700;
   padding: 0.09rem 0.18rem;
@@ -403,8 +402,8 @@ function goHome() {
   font-variant-numeric: tabular-nums;
 
   &:last-child {
-    background: #f7e7ed;
-    color: #e45c94;
+    background: #e4f7f4;
+    color: #26988f;
   }
 }
 
@@ -418,9 +417,12 @@ function goHome() {
 .question-card {
   position: relative;
   justify-content: center;
-  height: 2.86rem;
+  height: 2.2rem;
   padding: 0.18rem 0.2rem 0.24rem;
   overflow: hidden;
+  border: 0.04rem solid #fff;
+  border-radius: 0.28rem;
+  background: linear-gradient(145deg, #fffefb 0%, #fffdf8 68%, #fff7e6 100%);
 }
 
 .question-line {
@@ -451,8 +453,9 @@ function goHome() {
 .question-type {
   padding: 0.07rem 0.12rem;
   border-radius: 0.16rem;
-  background: #f7e7ed;
-  color: #e45c94;
+  background: #f0eafb;
+  color: $purple;
+  font-weight: 700;
 }
 
 .english-label {
@@ -472,7 +475,7 @@ function goHome() {
   position: absolute;
   top: 0.54rem;
   right: 0.32rem;
-  color: #f2dce4;
+  color: #ffedb9;
   font-family: Inter, Arial, sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
@@ -482,7 +485,7 @@ function goHome() {
   position: absolute;
   bottom: 0.2rem;
   left: 0.24rem;
-  color: #e8f1f5;
+  color: #e4f3ed;
   font-family: Inter, Arial, sans-serif;
   font-size: 0.58rem;
   font-weight: 700;
@@ -501,15 +504,15 @@ function goHome() {
   font-weight: 700;
   text-align: center;
   color: $text-main;
-  border: 0.02rem solid #8ebed8;
-  border-radius: 0.12rem;
+  border: 0.03rem solid $teal;
+  border-radius: 0.18rem;
   outline: none;
-  background: #fff;
-  caret-color: $primary;
+  background: #f5fffd;
+  caret-color: $teal;
   margin: 0 0 0 0.12rem;
 
   &:focus {
-    box-shadow: 0 0 0 0.03rem rgba(63, 115, 146, 0.14);
+    box-shadow: 0 0 0 0.04rem rgba(60, 188, 178, 0.14);
   }
 
   &:disabled {
@@ -575,13 +578,13 @@ function goHome() {
   margin: 0.16rem 0.02rem 0;
   overflow: hidden;
   border-radius: 0.04rem;
-  background: #d8edf8;
+  background: #eee5d8;
 
   span {
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: $primary;
+    background: linear-gradient(90deg, $coral, $yellow);
     transition: width 0.2s ease;
   }
 }
@@ -617,12 +620,15 @@ function goHome() {
   width: 0.4rem;
   height: 0.4rem;
   border: none;
-  background: transparent;
+  border: 0.02rem solid #fff;
+  border-radius: 50%;
+  background: rgba(255, 254, 251, 0.9);
   color: $text-main;
   font-family: Inter, Arial, sans-serif;
   font-size: 0.32rem;
   line-height: 1;
   cursor: pointer;
+  box-shadow: 0 0.04rem 0 rgba(119, 94, 58, 0.08);
 }
 
 .next-btn {
@@ -643,14 +649,14 @@ function goHome() {
 .score-text {
   font-size: 0.44rem;
   font-weight: 800;
-  color: $accent-to;
+  color: $coral;
   margin: 0.06rem 0 0.02rem;
 }
 
 .cheer-text {
   font-size: 0.17rem;
   font-weight: 600;
-  color: $primary;
+  color: $teal;
   margin-bottom: 0.08rem;
 }
 

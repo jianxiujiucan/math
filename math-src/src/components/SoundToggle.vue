@@ -24,9 +24,10 @@ const { soundOn, toggle } = useSound()
   z-index: 10;
   width: 0.4rem;
   height: 0.4rem;
-  border: none;
+  border: 0.03rem solid #fff;
   border-radius: 50%;
-  background: var(--m-cream);
+  background: #fff3ce;
+  box-shadow: 0 0.04rem 0 rgba(119, 94, 58, 0.08);
   cursor: pointer;
   user-select: none;
   transition: transform 0.1s ease;

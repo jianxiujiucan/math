@@ -32,5 +32,9 @@ describe('MySQL 建表语句', () => {
     const migrations = schemaMigrationStatements.map((migration) => migration.sql).join('\n')
     expect(migrations).toContain('DROP CHECK quiz_sessions_chk_1')
     expect(migrations).toContain("'muldiv','mixed'")
+    const addConstraint = schemaMigrationStatements.find((migration) =>
+      migration.sql.includes('ADD CONSTRAINT chk_quiz_sessions_op_type'),
+    )
+    expect(addConstraint?.ignoreErrorCodes).toContain('ER_CHECK_CONSTRAINT_DUP_NAME')
   })
 })

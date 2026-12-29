@@ -104,14 +104,16 @@ function start() {
 
 <template>
   <header class="setup-hero">
-    <div class="setup-brand">
-      <h1>速算挑战</h1>
-    </div>
+    <div class="setup-brand"></div>
     <div class="setup-greeting">
-      <div>
+      <!-- <div>
         <h2>今天也要加油呀！</h2>
         <p>选好规则，开始今天的计算小挑战</p>
       </div>
+      <div class="setup-stickers" aria-hidden="true">
+        <span class="sticker-multiply">×</span>
+        <span class="sticker-number">8</span>
+      </div> -->
     </div>
   </header>
 
@@ -141,7 +143,9 @@ function start() {
       </label>
     </div>
 
-    <button class="primary-btn start-btn" @click="start">开始挑战</button>
+    <button class="primary-btn start-btn" @click="start">
+      <span>开始挑战</span><span class="start-arrow" aria-hidden="true">→</span>
+    </button>
   </div>
 </template>
 
@@ -149,7 +153,9 @@ function start() {
 @use "../styles/variables" as *;
 
 .setup-hero {
-  padding: 0.2rem 0.04rem 0.18rem;
+  background: url("@/assets/img/background.png") no-repeat center;
+  background-size: 100% auto;
+  height: 1.5rem;
 }
 
 .setup-brand {
@@ -159,28 +165,56 @@ function start() {
 
   h1 {
     margin: 0;
-    font-size: 0.2rem;
+    font-size: 0.22rem;
     text-align: left;
   }
 }
 
-.brand-mark {
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.brand-eyebrow {
+  margin-bottom: 0.01rem;
+  color: $primary;
+  font-size: 0.08rem;
+  font-weight: 800;
+  letter-spacing: 0.1rem;
+}
+
+.brand-number {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 0.38rem;
-  height: 0.38rem;
+  width: 0.46rem;
+  height: 0.46rem;
+  border: 0.04rem solid #fff;
   border-radius: 50%;
-  background: var(--m-cream);
-  color: $primary;
-  font-family: Inter, Arial, sans-serif;
-  font-size: 0.18rem;
+  background: $primary;
+  color: #fff;
+  font-family: "Arial Rounded MT Bold", Arial, sans-serif;
+  font-size: 0.24rem;
   font-weight: 700;
+  box-shadow: 0 0.04rem 0 #3689c1;
+  transform: rotate(-8deg);
+}
+
+.brand-star {
+  color: $yellow;
+  font-size: 0.3rem;
+  line-height: 1;
+  text-shadow: 0 0.03rem 0 #e7b43c;
+  transform: rotate(12deg);
 }
 
 .setup-greeting {
   position: relative;
-  margin-top: 0.24rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.26rem;
 
   h2 {
     color: $text-main;
@@ -235,8 +269,50 @@ function start() {
   }
 }
 
+.setup-stickers {
+  position: relative;
+  flex: none;
+  width: 0.82rem;
+  height: 0.66rem;
+
+  span {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    border: 0.04rem solid #fff;
+    border-radius: 50%;
+    font-family: "Arial Rounded MT Bold", Arial, sans-serif;
+    font-weight: 800;
+  }
+
+  .sticker-multiply {
+    top: 0;
+    left: 0;
+    width: 0.44rem;
+    height: 0.44rem;
+    background: $yellow;
+    color: #fff;
+    font-size: 0.26rem;
+    box-shadow: 0 0.04rem 0 #e7b43c;
+    transform: rotate(-10deg);
+  }
+
+  .sticker-number {
+    right: 0;
+    bottom: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: $teal;
+    color: #fff;
+    font-size: 0.24rem;
+    box-shadow: 0 0.04rem 0 #2c9e96;
+    transform: rotate(8deg);
+  }
+}
+
 .setup-card {
   padding: 0.2rem 0.22rem;
+  border-radius: 0.24rem;
 
   :deep(.pill-group) {
     display: grid;
@@ -250,6 +326,10 @@ function start() {
   .option-group:nth-child(2) :deep(.pill-group),
   .option-group:nth-child(3) :deep(.pill-group) {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .option-group:nth-child(2) :deep(.pill:nth-child(7)) {
+    grid-column: 1 / -1;
   }
 
   .option-group:nth-child(4) :deep(.pill-group) {
@@ -272,6 +352,10 @@ function start() {
   display: flex;
   align-items: center;
   gap: 0.08rem;
+  padding: 0.1rem 0.12rem;
+  border: 0.01rem solid #f2e3b9;
+  border-radius: 0.14rem;
+  background: #fff9e8;
   font-size: 0.12rem;
   color: $text-main;
   cursor: pointer;
@@ -286,7 +370,16 @@ function start() {
 }
 
 .start-btn {
-  margin-top: 0.02rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  margin-top: 0.06rem;
+}
+
+.start-arrow {
+  font-size: 0.2rem;
+  line-height: 1;
 }
 
 .setup-tip {
