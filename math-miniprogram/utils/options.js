@@ -5,6 +5,7 @@ const opTypeOptions = [
   { label: '仅乘法', value: 'mul' },
   { label: '仅除法', value: 'div' },
   { label: '乘除混合', value: 'muldiv' },
+  { label: '加减乘除混合', value: 'mixed' },
 ]
 
 const countOptions = [10, 20, 50, 100].map((value) => ({ label: `${value}题`, value }))

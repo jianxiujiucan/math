@@ -7,7 +7,7 @@
   <view class="card setup-card">
     <pill-group label="题目数量" options="{{countOptions}}" value="{{count}}" bind:change="onCountChange" />
     <pill-group label="运算类型" options="{{opTypeOptions}}" value="{{opType}}" bind:change="onTypeChange" />
-    <pill-group label="计算结果范围" options="{{rangeOptions}}" value="{{range}}" bind:change="onRangeChange" />
+    <pill-group label="{{rangeLabel}}" options="{{rangeOptions}}" value="{{range}}" disabled="{{!isAddSub}}" bind:change="onRangeChange" />
     <pill-group label="运算项个数" options="{{operandOptions}}" value="{{operands}}" bind:change="onOperandsChange" />
 
     <view wx:if="{{isAddSub}}" class="carry-option">

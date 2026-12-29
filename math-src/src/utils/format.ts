@@ -51,6 +51,7 @@ const OP_TYPE_LABELS: Record<string, string> = {
   mul: '仅乘法',
   div: '仅除法',
   muldiv: '乘除混合',
+  mixed: '加减乘除混合',
 }
 
 /** 运算类型 → 中文名 */

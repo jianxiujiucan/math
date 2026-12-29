@@ -6,7 +6,7 @@ function play(name) {
   try {
     if (!players[name]) {
       const audio = wx.createInnerAudioContext()
-      audio.src = `/assets/media/${name}.wav`
+      audio.src = `/assets/media/${name}.mp3`
       players[name] = audio
     }
     players[name].stop()

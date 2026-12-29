@@ -258,8 +258,54 @@ function mulDivCandidates(range, operands) {
   return list
 }
 
+function isTableMulDivQuestion(question) {
+  let value = question.nums[0]
+  for (let i = 0; i < question.ops.length; i++) {
+    const op = question.ops[i]
+    const right = question.nums[i + 1]
+    if (op === '×') {
+      if (value < 2 || value > 9 || right < 2 || right > 9) return false
+      value *= right
+    } else if (op === '÷') {
+      if (value < 2 || right < 2 || right > 9 || value % right !== 0) return false
+      const quotient = value / right
+      if (quotient < 2 || quotient > 9) return false
+      value = quotient
+    }
+  }
+  return true
+}
+
+function tableCandidates(opType, operands) {
+  const pool = opType === 'mul' ? mulCandidates(100, operands) : divCandidates(100, operands)
+  return pool.filter(isTableMulDivQuestion)
+}
+
+function generateMixedQuestions(config) {
+  const questions = []
+  const decks = { mul: [], div: [] }
+  const types = ['add', 'sub', 'mul', 'div']
+
+  function takeTableQuestion(type) {
+    if (decks[type].length === 0) decks[type] = shuffle(tableCandidates(type, config.operands))
+    return decks[type].pop()
+  }
+
+  for (let i = 0; i < config.count; i++) {
+    if (i % types.length === 0) shuffle(types)
+    const type = types[i % types.length]
+    const question = type === 'mul' || type === 'div'
+      ? takeTableQuestion(type)
+      : genRandomOne({ ...config, opType: type })
+    questions.push(question || takeTableQuestion('mul'))
+  }
+  return questions
+}
+
 function generateQuestions(config) {
   const { count, opType } = config
+  if (opType === 'mixed') return generateMixedQuestions(config)
+
   if (opType === 'add' || opType === 'sub' || opType === 'addsub') {
     const questions = []
     const used = new Set()

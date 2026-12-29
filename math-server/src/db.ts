@@ -37,10 +37,10 @@ export function ensureDb(env: Bindings): Promise<void> {
     }
     for (const migration of schemaMigrationStatements) {
       try {
-        await db.query(migration)
+        await db.query(migration.sql)
       } catch (error) {
         const err = error as { code?: string; errno?: number }
-        if (err.code !== 'ER_DUP_FIELDNAME' && err.errno !== 1060) throw error
+        if (!err.code || !migration.ignoreErrorCodes?.includes(err.code)) throw error
       }
     }
     console.log('[db] tables ready')

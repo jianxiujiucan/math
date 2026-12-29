@@ -45,6 +45,7 @@ const labels = {
   mul: '仅乘法',
   div: '仅除法',
   muldiv: '乘除混合',
+  mixed: '加减乘除混合',
 }
 
 function opTypeLabel(type) {

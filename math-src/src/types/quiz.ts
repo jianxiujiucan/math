@@ -1,4 +1,4 @@
-export type OpType = 'add' | 'sub' | 'addsub' | 'mul' | 'div' | 'muldiv'
+export type OpType = 'add' | 'sub' | 'addsub' | 'mul' | 'div' | 'muldiv' | 'mixed'
 export type OpSymbol = '+' | '-' | '×' | '÷'
 export type RangeLimit = 10 | 20 | 100
 export type OperandCount = 2 | 3

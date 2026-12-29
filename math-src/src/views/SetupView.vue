@@ -28,7 +28,7 @@ const baseRangeOptions: PillOption<RangeLimit>[] = [
   { label: "100以内", value: 100 },
 ];
 
-const operandOptions: PillOption<OperandCount>[] = [
+const baseOperandOptions: PillOption<OperandCount>[] = [
   { label: "两个数", value: 2 },
   { label: "三个数", value: 3 },
 ];
@@ -53,20 +53,39 @@ const mulDivTypes: OpType[] = ["mul", "div", "muldiv"];
 // 进位/退位只对加减法有意义，乘除类型时隐藏该选项
 const isAddSub = computed(() => !mulDivTypes.includes(form.opType));
 const isMulDiv = computed(() => mulDivTypes.includes(form.opType));
+const isTwoOperandsOnly = computed(
+  () => isMulDiv.value || form.opType === "mixed"
+);
+const rangeLabel = computed(() =>
+  form.opType === "mixed" ? "加减题结果范围" : "计算结果范围"
+);
 
-// 乘除类只允许 100 以内，其余范围禁用
+// 乘除类固定为九九乘法表，整个范围选项组不可编辑
 const rangeOptions = computed<PillOption<RangeLimit>[]>(() =>
   baseRangeOptions.map((opt) => ({
     ...opt,
-    disabled: isMulDiv.value && opt.value !== 100,
+    label: isMulDiv.value && opt.value === 100 ? "九九乘法表" : opt.label,
+    disabled: isMulDiv.value,
   }))
 );
 
-// 切到乘/除/乘除混合时，统一重置为 100 以内
+const operandOptions = computed<PillOption<OperandCount>[]>(() =>
+  baseOperandOptions.map((opt) => ({
+    ...opt,
+    disabled: isTwoOperandsOnly.value && opt.value === 3,
+  }))
+);
+
+// 纯乘除固定九九乘法表；所有含乘除的模式均固定为两个数
 watch(
   () => form.opType,
   () => {
-    if (isMulDiv.value) form.range = 100;
+    if (isMulDiv.value) {
+      form.range = 100;
+    }
+    if (isTwoOperandsOnly.value) {
+      form.operands = 2;
+    }
   }
 );
 
@@ -75,7 +94,7 @@ function start() {
     count: form.count,
     opType: form.opType,
     range: isMulDiv.value ? 100 : form.range,
-    operands: form.operands,
+    operands: isTwoOperandsOnly.value ? 2 : form.operands,
     carry: form.carry && isAddSub.value,
   };
   store.startQuiz(config);
@@ -106,7 +125,8 @@ function start() {
     <PillGroup
       v-model="form.range"
       :options="rangeOptions"
-      label="计算结果范围"
+      :label="rangeLabel"
+      :disabled="isMulDiv"
     />
     <PillGroup
       v-model="form.operands"

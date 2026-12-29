@@ -3,5 +3,9 @@
   "usingComponents": {
     "numeric-keypad": "/components/numeric-keypad/index",
     "sound-toggle": "/components/sound-toggle/index"
+  },
+  "componentPlaceholder": {
+    "numeric-keypad": "view",
+    "sound-toggle": "view"
   }
 }

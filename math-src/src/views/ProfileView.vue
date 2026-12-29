@@ -37,9 +37,9 @@ const totalPages = computed(() =>
   Math.max(1, Math.ceil(total.value / pageSize))
 );
 
-const ALL_TYPES: OpType[] = ["add", "sub", "addsub", "mul", "div", "muldiv"];
+const ALL_TYPES: OpType[] = ["add", "sub", "addsub", "mul", "div", "muldiv", "mixed"];
 
-/** 6 种类型完整表格行（无数据的类型显示 -） */
+/** 7 种类型完整表格行（无数据的类型显示 -） */
 const perTypeRows = computed(() => {
   const map = new Map<OpType, PerTypeStat>();
   for (const r of profile.value?.stats.perType ?? []) map.set(r.opType, r);

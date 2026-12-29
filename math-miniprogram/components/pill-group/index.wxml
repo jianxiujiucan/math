@@ -1,14 +1,15 @@
-<view class="option-group">
+<view class="option-group {{disabled ? 'is-disabled' : ''}}">
   <view wx:if="{{label}}" class="option-label">{{label}}</view>
   <view class="pill-group count-{{options.length}}">
     <view
       wx:for="{{options}}"
       wx:key="value"
-      class="pill {{item.value === value ? 'active' : ''}}"
+      class="pill {{item.value === value ? 'active' : ''}} {{disabled || item.disabled ? 'is-disabled' : ''}}"
       disabled="{{item.disabled}}"
+      aria-disabled="{{disabled || item.disabled}}"
       data-value="{{item.value}}"
       data-disabled="{{item.disabled}}"
-      hover-class="pill-hover"
+      hover-class="{{disabled || item.disabled ? 'none' : 'pill-hover'}}"
       bindtap="onSelect"
     >{{item.label}}</view>
   </view>

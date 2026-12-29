@@ -3,7 +3,7 @@ const { clearAuth, getToken, updateStoredUsername } = require('../../utils/auth'
 const { formatDate, formatDateTime, formatDuration, formatMsPerQ, opTypeLabel } = require('../../utils/format')
 const { usernameError } = require('../../utils/validate')
 
-const ALL_TYPES = ['add', 'sub', 'addsub', 'mul', 'div', 'muldiv']
+const ALL_TYPES = ['add', 'sub', 'addsub', 'mul', 'div', 'muldiv', 'mixed']
 const PAGE_SIZE = 10
 
 Page({

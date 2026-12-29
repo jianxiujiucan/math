@@ -301,10 +301,59 @@ function mulDivCandidates(range: number, operands: number): Question[] {
   return list
 }
 
+/** 混合模式的乘除题：每一步乘法都使用 2~9 的实际因子，除法必须整除且商为 2~9。 */
+function isTableMulDivQuestion(question: Question): boolean {
+  let value = question.nums[0]
+  for (let i = 0; i < question.ops.length; i++) {
+    const op = question.ops[i]
+    const right = question.nums[i + 1]
+    if (op === '×') {
+      if (value < 2 || value > 9 || right < 2 || right > 9) return false
+      value *= right
+    } else if (op === '÷') {
+      if (value < 2 || right < 2 || right > 9 || value % right !== 0) return false
+      const quotient = value / right
+      if (quotient < 2 || quotient > 9) return false
+      value = quotient
+    }
+  }
+  return true
+}
+
+function tableCandidates(opType: 'mul' | 'div', operands: number): Question[] {
+  const pool = opType === 'mul' ? mulCandidates(100, operands) : divCandidates(100, operands)
+  return pool.filter(isTableMulDivQuestion)
+}
+
+/** 加减乘除混合：四类题均衡出现；乘除固定九九乘法表，进位/退位只作用于加减题。 */
+function generateMixedQuestions(cfg: QuizConfig): Question[] {
+  const questions: Question[] = []
+  const decks: Record<'mul' | 'div', Question[]> = { mul: [], div: [] }
+  const types: Array<'add' | 'sub' | 'mul' | 'div'> = ['add', 'sub', 'mul', 'div']
+
+  function takeTableQuestion(type: 'mul' | 'div'): Question {
+    if (decks[type].length === 0) decks[type] = shuffle(tableCandidates(type, cfg.operands))
+    return decks[type].pop()!
+  }
+
+  for (let i = 0; i < cfg.count; i++) {
+    if (i % types.length === 0) shuffle(types)
+    const type = types[i % types.length]
+    const question = type === 'mul' || type === 'div'
+      ? takeTableQuestion(type)
+      : genRandomOne({ ...cfg, opType: type })
+    // 极小范围叠加进位等约束无解时，用表内乘法兜底，保证题数。
+    questions.push(question ?? takeTableQuestion('mul'))
+  }
+  return questions
+}
+
 /* ---------- 生成一组题 ---------- */
 
 export function generateQuestions(cfg: QuizConfig): Question[] {
   const { count, opType } = cfg
+
+  if (opType === 'mixed') return generateMixedQuestions(cfg)
 
   if (opType === 'add' || opType === 'sub' || opType === 'addsub') {
     const qs: Question[] = []

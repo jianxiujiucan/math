@@ -9,6 +9,7 @@ defineProps<{
   modelValue: T;
   options: PillOption<T>[];
   label?: string;
+  disabled?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -17,7 +18,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="option-group">
+  <div class="option-group" :class="{ 'is-disabled': disabled }">
     <div v-if="label" class="option-label">{{ label }}</div>
     <div class="pill-group">
       <button
@@ -25,8 +26,11 @@ const emit = defineEmits<{
         :key="String(opt.value)"
         type="button"
         class="pill"
-        :class="{ active: opt.value === modelValue }"
-        :disabled="opt.disabled"
+        :class="{
+          active: opt.value === modelValue,
+          'is-disabled': disabled || opt.disabled,
+        }"
+        :disabled="disabled || opt.disabled"
         @click="emit('update:modelValue', opt.value)"
       >
         {{ opt.label }}
@@ -47,6 +51,11 @@ const emit = defineEmits<{
   font-weight: 700;
   color: $text-main;
   margin-bottom: 0.08rem;
+  transition: color 0.15s ease;
+}
+
+.option-group.is-disabled .option-label {
+  color: #9aa0a6;
 }
 
 .pill-group {
@@ -80,6 +89,26 @@ const emit = defineEmits<{
   }
 
   &.active {
+    border-color: $primary;
+    background: $primary;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  &.is-disabled {
+    border-color: #d0d4da;
+    background: #e5e7eb;
+    color: #9299a3;
+    cursor: not-allowed;
+    opacity: 1;
+    font-weight: 400;
+
+    &:active {
+      transform: none;
+    }
+  }
+
+  &.active.is-disabled {
     border-color: $primary;
     background: $primary;
     color: #fff;

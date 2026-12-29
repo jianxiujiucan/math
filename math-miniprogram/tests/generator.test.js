@@ -17,7 +17,7 @@ function evaluate(question) {
   return value
 }
 
-const types = ['add', 'sub', 'addsub', 'mul', 'div', 'muldiv']
+const types = ['add', 'sub', 'addsub', 'mul', 'div', 'muldiv', 'mixed']
 const ranges = [10, 20, 100]
 const addSubTypes = ['add', 'sub', 'addsub']
 const mulDivTypes = ['mul', 'div', 'muldiv']
@@ -30,6 +30,9 @@ for (const opType of types) {
         test(`${opType} / ${range}以内 / ${operands}个数 / carry=${carry}`, () => {
           const questions = generateQuestions({ count: 100, opType, range, operands, carry })
           assert.equal(questions.length, 100)
+          if (opType === 'mixed') {
+            assert.deepEqual(new Set(questions.flatMap((question) => question.ops)), new Set(['+', '-', '×', '÷']))
+          }
 
           if (addSubTypes.includes(opType) && range >= 20 && !carry) {
             assert.equal(new Set(questions.map((question) => question.key)).size, 100)
@@ -38,17 +41,34 @@ for (const opType of types) {
           for (const question of questions) {
             const actual = evaluate(question)
             const expression = exprText(question)
+            const isAddSub = question.ops.every((op) => op === '+' || op === '-')
+            const questionRange = opType === 'mixed' && !isAddSub ? 100 : range
             assert.equal(actual, question.answer, expression)
             assert.ok(Number.isInteger(actual) && actual >= 0, expression)
-            assert.ok(actual <= range, expression)
+            assert.ok(actual <= questionRange, expression)
 
-            const isAddSub = question.ops.every((op) => op === '+' || op === '-')
             if (isAddSub) {
               question.nums.forEach((number) => assert.ok(number >= 1, expression))
               if (carry) {
-                const relaxed = opType === 'add' && operands === 3 && range < 12
+                const relaxed = (opType === 'add' || opType === 'mixed') && operands === 3 && range < 12
                 if (!relaxed) question.nums.forEach((number) => assert.ok(number >= 4, expression))
               }
+            }
+            if (opType === 'mixed' && !isAddSub) {
+              let value = question.nums[0]
+              question.ops.forEach((op, index) => {
+                const right = question.nums[index + 1]
+                if (op === '×') {
+                  assert.ok(value >= 2 && value <= 9, expression)
+                  assert.ok(right >= 2 && right <= 9, expression)
+                  value *= right
+                } else if (op === '÷') {
+                  assert.ok(right >= 2 && right <= 9, expression)
+                  assert.equal(value % right, 0, expression)
+                  value /= right
+                  assert.ok(value >= 2 && value <= 9, expression)
+                }
+              })
             }
             if (question.ops.length === 1 && question.ops[0] === '-') {
               assert.notEqual(question.answer, 0, expression)
@@ -58,7 +78,7 @@ for (const opType of types) {
                 const right = question.nums[index + 1]
                 assert.ok(right >= 2 && right <= 9, expression)
               })
-              assert.ok(question.nums[0] >= 2 && question.nums[0] <= range, expression)
+              assert.ok(question.nums[0] >= 2 && question.nums[0] <= questionRange, expression)
             }
           }
         })

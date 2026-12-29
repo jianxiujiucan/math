@@ -4,6 +4,7 @@ const { countOptions, opTypeOptions, operandOptions, rangeOptions } = require('.
 const { saveQuizSession } = require('../../utils/quiz-session')
 
 const mulDivTypes = ['mul', 'div', 'muldiv']
+const twoOperandTypes = [...mulDivTypes, 'mixed']
 
 Page({
   data: {
@@ -11,6 +12,7 @@ Page({
     opTypeOptions,
     operandOptions,
     rangeOptions,
+    rangeLabel: '计算结果范围',
     count: 10,
     opType: 'add',
     range: 20,
@@ -33,23 +35,33 @@ Page({
   onTypeChange(event) {
     const opType = event.detail.value
     const isAddSub = !mulDivTypes.includes(opType)
+    const twoOperandsOnly = twoOperandTypes.includes(opType)
     const range = isAddSub ? this.data.range : 100
     this.setData({
       opType,
       isAddSub,
       range,
+      rangeLabel: opType === 'mixed' ? '加减题结果范围' : '计算结果范围',
+      operands: twoOperandsOnly ? 2 : this.data.operands,
       rangeOptions: rangeOptions.map((option) => ({
         ...option,
-        disabled: !isAddSub && option.value !== 100,
+        label: !isAddSub && option.value === 100 ? '九九乘法表' : option.label,
+        disabled: !isAddSub,
+      })),
+      operandOptions: operandOptions.map((option) => ({
+        ...option,
+        disabled: twoOperandsOnly && option.value === 3,
       })),
     })
   },
 
   onRangeChange(event) {
+    if (mulDivTypes.includes(this.data.opType)) return
     this.setData({ range: Number(event.detail.value) })
   },
 
   onOperandsChange(event) {
+    if (twoOperandTypes.includes(this.data.opType)) return
     this.setData({ operands: Number(event.detail.value) })
   },
 
@@ -59,11 +71,12 @@ Page({
 
   start() {
     const isAddSub = !mulDivTypes.includes(this.data.opType)
+    const twoOperandsOnly = twoOperandTypes.includes(this.data.opType)
     const config = {
       count: this.data.count,
       opType: this.data.opType,
       range: isAddSub ? this.data.range : 100,
-      operands: this.data.operands,
+      operands: twoOperandsOnly ? 2 : this.data.operands,
       carry: isAddSub && this.data.carry,
     }
     const questions = generateQuestions(config)

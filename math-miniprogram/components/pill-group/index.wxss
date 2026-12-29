@@ -7,6 +7,11 @@
   color: #33475b;
   font-size: 24rpx;
   font-weight: 700;
+  transition: color 0.15s ease;
+}
+
+.option-group.is-disabled .option-label {
+  color: #9aa0a6;
 }
 
 .pill-group {
@@ -64,6 +69,23 @@ button:not([size=mini]) {
   transform: scale(0.97);
 }
 
-.pill[disabled] {
-  opacity: 0.4;
+.pill.is-disabled {
+  border-color: #d0d4da;
+  background: #e5e7eb;
+  color: #9299a3;
+  cursor: not-allowed;
+  font-weight: 400;
+  opacity: 1;
+}
+
+.pill.active.is-disabled {
+  border-color: #62aae7;
+  background: #62aae7;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.pill.is-disabled.pill-hover {
+  opacity: 1;
+  transform: none;
 }

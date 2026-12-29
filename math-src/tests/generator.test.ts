@@ -18,7 +18,7 @@ function evalQ(q: Question): number {
   return v
 }
 
-const types = ['add', 'sub', 'addsub', 'mul', 'div', 'muldiv'] as const
+const types = ['add', 'sub', 'addsub', 'mul', 'div', 'muldiv', 'mixed'] as const
 const ranges = [10, 20, 100] as const
 const operandOptions = [2, 3] as const
 const addSubTypes: readonly string[] = ['add', 'sub', 'addsub']
@@ -36,6 +36,9 @@ describe('generateQuestions 全组合矩阵', () => {
             const cfg: QuizConfig = { count: 100, opType, range, operands, carry }
             const qs = generateQuestions(cfg)
             expect(qs.length).toBe(100)
+            if (opType === 'mixed') {
+              expect(new Set(qs.flatMap((q) => q.ops))).toEqual(new Set(['+', '-', '×', '÷']))
+            }
 
             // 空间足够时（加减法 20/100 以内、未勾选进位）不允许重复
             if (addSubTypes.includes(opType) && range >= 20 && !carry) {
@@ -45,21 +48,42 @@ describe('generateQuestions 全组合矩阵', () => {
             for (const q of qs) {
               const real = evalQ(q)
               const text = exprText(q)
+              const isAddSub = q.ops.every((o) => o === '+' || o === '-')
+              const questionRange = opType === 'mixed' && !isAddSub ? 100 : range
               expect(real, text).toBe(q.answer) // 答案正确性
               expect(Number.isInteger(real) && real >= 0, text).toBe(true) // 非负整数
-              expect(real, text).toBeLessThanOrEqual(range) // 结果不超范围
+              expect(real, text).toBeLessThanOrEqual(questionRange) // 混合中的乘除按九九乘法表
 
-              const isAddSub = q.ops.every((o) => o === '+' || o === '-')
               if (isAddSub) {
                 // 加减法中加数不允许出现 0
                 for (const n of q.nums) expect(n, text).toBeGreaterThanOrEqual(1)
                 if (carry) {
                   // “仅加法+三个数+10以内+进位”物理无解（4+4+4=12>10），程序会放宽加数下限兜底
-                  const relaxed = opType === 'add' && operands === 3 && range < 12
+                  const relaxed = (opType === 'add' || opType === 'mixed') && operands === 3 && range < 12
                   if (!relaxed) {
                     for (const n of q.nums) expect(n, text).toBeGreaterThanOrEqual(4)
                   }
                 }
+              }
+              if (opType === 'mixed' && !isAddSub) {
+                let value = q.nums[0]
+                q.ops.forEach((op, i) => {
+                  const right = q.nums[i + 1]
+                  if (op === '×') {
+                    expect(value, text).toBeGreaterThanOrEqual(2)
+                    expect(value, text).toBeLessThanOrEqual(9)
+                    expect(right, text).toBeGreaterThanOrEqual(2)
+                    expect(right, text).toBeLessThanOrEqual(9)
+                    value *= right
+                  } else if (op === '÷') {
+                    expect(right, text).toBeGreaterThanOrEqual(2)
+                    expect(right, text).toBeLessThanOrEqual(9)
+                    expect(value % right, text).toBe(0)
+                    value /= right
+                    expect(value, text).toBeGreaterThanOrEqual(2)
+                    expect(value, text).toBeLessThanOrEqual(9)
+                  }
+                })
               }
               // 两数减法结果不允许为 0
               if (q.ops.length === 1 && q.ops[0] === '-') {
@@ -73,7 +97,7 @@ describe('generateQuestions 全组合矩阵', () => {
                   expect(right, text).toBeLessThanOrEqual(9)
                 })
                 expect(q.nums[0], text).toBeGreaterThanOrEqual(2)
-                expect(q.nums[0], text).toBeLessThanOrEqual(range)
+                expect(q.nums[0], text).toBeLessThanOrEqual(questionRange)
               }
             }
           })

@@ -34,7 +34,7 @@ export const schemaStatements: string[] = [
     id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
     user_id     INT UNSIGNED NOT NULL,
     count_opt   SMALLINT UNSIGNED NOT NULL,
-    op_type     VARCHAR(8) NOT NULL CHECK (op_type IN ('add','sub','addsub','mul','div','muldiv')),
+    op_type     VARCHAR(8) NOT NULL,
     range_limit SMALLINT UNSIGNED NOT NULL,
     operands    SMALLINT UNSIGNED NOT NULL,
     carry       TINYINT(1) NOT NULL DEFAULT 0,
@@ -46,6 +46,8 @@ export const schemaStatements: string[] = [
     PRIMARY KEY (id),
     INDEX idx_sessions_user_created (user_id, created_at),
     INDEX idx_sessions_leaderboard (op_type, user_id, correct, total),
+    CONSTRAINT chk_quiz_sessions_op_type
+      CHECK (op_type IN ('add','sub','addsub','mul','div','muldiv','mixed')),
     CONSTRAINT fk_sessions_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
@@ -76,8 +78,27 @@ export const schemaStatements: string[] = [
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 ]
 
-/** 已存在数据库的增量迁移；ER_DUP_FIELDNAME 表示该列已由新 DDL 或其他实例添加。 */
-export const schemaMigrationStatements: string[] = [
-  `ALTER TABLE wechat_accounts
-   ADD COLUMN nickname_required TINYINT(1) NOT NULL DEFAULT 1 AFTER unionid`,
+export interface SchemaMigration {
+  sql: string
+  ignoreErrorCodes?: readonly string[]
+}
+
+/** 已存在数据库的增量迁移；仅忽略明确声明的“已存在/不存在”错误。 */
+export const schemaMigrationStatements: SchemaMigration[] = [
+  {
+    sql: `ALTER TABLE wechat_accounts
+          ADD COLUMN nickname_required TINYINT(1) NOT NULL DEFAULT 1 AFTER unionid`,
+    ignoreErrorCodes: ['ER_DUP_FIELDNAME'],
+  },
+  {
+    // 旧版本由 MySQL 自动命名唯一的 op_type CHECK。
+    sql: 'ALTER TABLE quiz_sessions DROP CHECK quiz_sessions_chk_1',
+    ignoreErrorCodes: ['ER_CHECK_CONSTRAINT_NOT_FOUND'],
+  },
+  {
+    sql: `ALTER TABLE quiz_sessions
+          ADD CONSTRAINT chk_quiz_sessions_op_type
+          CHECK (op_type IN ('add','sub','addsub','mul','div','muldiv','mixed'))`,
+    ignoreErrorCodes: ['ER_DUP_CONSTRAINT'],
+  },
 ]

@@ -9,4 +9,5 @@ export const opTypeOptions: PillOption<OpType>[] = [
   { label: '仅乘法', value: 'mul' },
   { label: '仅除法', value: 'div' },
   { label: '乘除混合', value: 'muldiv' },
+  { label: '加减乘除混合', value: 'mixed' },
 ]

@@ -11,4 +11,5 @@ test('答题时间格式化', () => {
   assert.equal(formatDuration(45000), '45秒')
   assert.equal(formatDuration(83000), '1分23秒')
   assert.equal(opTypeLabel('addsub'), '加减混合')
+  assert.equal(opTypeLabel('mixed'), '加减乘除混合')
 })

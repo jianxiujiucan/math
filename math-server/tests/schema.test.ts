@@ -24,6 +24,13 @@ describe('MySQL 建表语句', () => {
 
   it('微信首次登录需要设置昵称，并为已有数据库提供增量迁移', () => {
     expect(sql).toContain('nickname_required TINYINT(1) NOT NULL DEFAULT 1')
-    expect(schemaMigrationStatements.join('\n')).toContain('ADD COLUMN nickname_required')
+    expect(schemaMigrationStatements.map((migration) => migration.sql).join('\n')).toContain('ADD COLUMN nickname_required')
+  })
+
+  it('成绩类型支持加减乘除混合，并提供旧数据库约束迁移', () => {
+    expect(sql).toContain("'muldiv','mixed'")
+    const migrations = schemaMigrationStatements.map((migration) => migration.sql).join('\n')
+    expect(migrations).toContain('DROP CHECK quiz_sessions_chk_1')
+    expect(migrations).toContain("'muldiv','mixed'")
   })
 })

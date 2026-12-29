@@ -103,6 +103,7 @@ describe('isValidConfig（答题配置白名单）', () => {
   it('合法配置', () => {
     expect(isValidConfig({ count: 10, opType: 'add', range: 20, operands: 2, carry: false })).toBe(true)
     expect(isValidConfig({ count: 100, opType: 'muldiv', range: 100, operands: 3, carry: true })).toBe(true)
+    expect(isValidConfig({ count: 20, opType: 'mixed', range: 20, operands: 3, carry: true })).toBe(true)
   })
   it('非法配置', () => {
     expect(isValidConfig(null)).toBe(false)

@@ -1,5 +1,5 @@
 /** 与前端 types/quiz.ts 的 OpType 保持一致 */
-export const OP_TYPES = ['add', 'sub', 'addsub', 'mul', 'div', 'muldiv'] as const
+export const OP_TYPES = ['add', 'sub', 'addsub', 'mul', 'div', 'muldiv', 'mixed'] as const
 export type OpType = (typeof OP_TYPES)[number]
 
 export interface QuizConfigDto {

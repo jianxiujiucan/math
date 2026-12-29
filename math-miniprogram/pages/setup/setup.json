@@ -2,5 +2,8 @@
   "navigationBarTitleText": "答题设置",
   "usingComponents": {
     "pill-group": "/components/pill-group/index"
+  },
+  "componentPlaceholder": {
+    "pill-group": "view"
   }
 }
