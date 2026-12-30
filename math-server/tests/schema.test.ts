@@ -30,6 +30,7 @@ describe('MySQL 建表语句', () => {
   it('成绩类型支持加减乘除混合，并提供旧数据库约束迁移', () => {
     expect(sql).toContain("'muldiv','mixed'")
     const migrations = schemaMigrationStatements.map((migration) => migration.sql).join('\n')
+    expect(migrations).toContain('MODIFY COLUMN op_type VARCHAR(8) NOT NULL')
     expect(migrations).toContain('DROP CHECK quiz_sessions_chk_1')
     expect(migrations).toContain("'muldiv','mixed'")
     const addConstraint = schemaMigrationStatements.find((migration) =>

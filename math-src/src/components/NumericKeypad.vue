@@ -103,18 +103,6 @@ const digits = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
   touch-action: manipulation;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 
-  &:nth-child(3n + 1) {
-    color: $primary;
-  }
-
-  &:nth-child(3n + 2) {
-    color: $teal;
-  }
-
-  &:nth-child(3n) {
-    color: $purple;
-  }
-
   &:active:not(:disabled) {
     transform: translateY(0.03rem);
     box-shadow: 0 0.02rem 0 #e8dfd1;

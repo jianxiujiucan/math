@@ -12,7 +12,7 @@
     </view>
 
     <view class="card">
-      <view class="card-title">每题作答</view>
+      <view class="card-title">题目列表</view>
       <view wx:for="{{detail.questions}}" wx:key="seq" class="q-row {{item.isCorrect ? '' : 'wrong'}}">
         <text class="q-seq">({{item.seq}})</text>
         <view class="q-main">

@@ -56,7 +56,7 @@ onMounted(async () => {
 
     <!-- 每题明细 -->
     <div class="card">
-      <div class="card-title">每题作答</div>
+      <div class="card-title">题目列表</div>
       <div
         v-for="q in detail.questions"
         :key="q.seq"

@@ -11,15 +11,29 @@
     <pill-group label="运算项个数" options="{{operandOptions}}" value="{{operands}}" bind:change="onOperandsChange" />
 
     <view wx:if="{{isAddSub}}" class="carry-option">
-      <checkbox-group bindchange="onCarryChange">
-        <label class="checkbox-label">
-          <checkbox value="carry" checked="{{carry}}" color="#62aae7" />
-          <text>进位 / 退位练习（加大出题概率）</text>
-        </label>
-      </checkbox-group>
+      <view
+        class="checkbox-label"
+        role="checkbox"
+        aria-checked="{{carry}}"
+        aria-label="进位或退位练习，加大出题概率"
+        bindtap="onCarryToggle"
+      >
+        <view class="checkbox-control {{carry ? 'is-checked' : ''}}" aria-hidden="true">
+          <image
+            wx:if="{{carry}}"
+            class="checkbox-check"
+            src="/assets/img/icon/check.svg"
+            mode="aspectFit"
+          />
+        </view>
+        <text>进位 / 退位练习（加大出题概率）</text>
+      </view>
     </view>
 
     <button class="primary-btn" hover-class="button-hover" bindtap="start">开始挑战</button>
+    <view wx:if="{{!loggedIn}}" class="guest-back">
+      <button class="link-btn" hover-class="none" bindtap="goEntry">返回登录页</button>
+    </view>
   </view>
 
 

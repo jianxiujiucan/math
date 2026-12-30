@@ -36,7 +36,6 @@ watch(opType, load, { immediate: true });
       <p>SMALL STEPS, BIG PROGRESS</p>
       <h1>排行榜</h1>
     </div>
-    <span aria-hidden="true">★</span>
   </header>
   <div class="card">
     <PillGroup v-model="opType" :options="opTypeOptions" label="运算类型" />
@@ -80,20 +79,6 @@ watch(opType, load, { immediate: true });
     margin: 0.02rem 0 0;
     text-align: left;
   }
-
-  > span {
-    display: grid;
-    place-items: center;
-    width: 0.46rem;
-    height: 0.46rem;
-    border: 0.04rem solid #fff;
-    border-radius: 50%;
-    background: $yellow;
-    color: #fff;
-    font-size: 0.22rem;
-    box-shadow: 0 0.04rem 0 #e7b43c;
-    transform: rotate(10deg);
-  }
 }
 
 .rule {
@@ -125,11 +110,12 @@ watch(opType, load, { immediate: true });
 }
 
 .rank-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 0.26rem;
   height: 0.26rem;
   border-radius: 50%;
-  text-align: center;
-  line-height: 0.26rem;
   font-size: 0.14rem;
   font-weight: 800;
   color: #fff;
@@ -152,7 +138,7 @@ watch(opType, load, { immediate: true });
 }
 
 .rank-name {
-  font-size: 0.15rem;
+  font-size: 0.13rem;
   font-weight: 700;
   color: $text-main;
   overflow: hidden;
@@ -162,7 +148,7 @@ watch(opType, load, { immediate: true });
 
 .rank-time {
   margin-left: auto;
-  font-size: 0.15rem;
+  font-size: 0.13rem;
   font-weight: 800;
   color: $coral;
   font-variant-numeric: tabular-nums;

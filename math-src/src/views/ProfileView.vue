@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "@/stores/auth";
 import editIcon from "@/assets/img/icon/edit.svg";
@@ -32,6 +32,11 @@ const nicknameEditing = ref(false);
 const nicknameDraft = ref("");
 const nicknameSaving = ref(false);
 const nicknameError = ref("");
+const nicknameTip = ref<{
+  type: "success" | "error";
+  message: string;
+} | null>(null);
+let nicknameTipTimer: ReturnType<typeof setTimeout> | undefined;
 
 const totalPages = computed(() =>
   Math.max(1, Math.ceil(total.value / pageSize))
@@ -112,6 +117,14 @@ function cancelNicknameEdit() {
   nicknameError.value = "";
 }
 
+function showNicknameTip(type: "success" | "error", message: string) {
+  clearTimeout(nicknameTipTimer);
+  nicknameTip.value = { type, message };
+  nicknameTipTimer = setTimeout(() => {
+    nicknameTip.value = null;
+  }, 2400);
+}
+
 async function saveNickname() {
   if (!profile.value || nicknameSaving.value) return;
   const nickname = nicknameDraft.value.trim();
@@ -132,9 +145,12 @@ async function saveNickname() {
     profile.value.user.username = result.user.username;
     auth.updateUsername(result.user.username);
     nicknameEditing.value = false;
+    showNicknameTip("success", "用户名修改成功");
   } catch (e) {
-    nicknameError.value =
-      e instanceof ApiError ? e.message : "昵称保存失败，请稍后再试";
+    const message =
+      e instanceof ApiError ? e.message : "用户名修改失败，请稍后再试";
+    nicknameError.value = message;
+    showNicknameTip("error", message);
   } finally {
     nicknameSaving.value = false;
   }
@@ -146,9 +162,30 @@ function logout() {
 }
 
 onMounted(load);
+onUnmounted(() => clearTimeout(nicknameTipTimer));
 </script>
 
 <template>
+  <Transition name="nickname-tip">
+    <div
+      v-if="nicknameTip"
+      class="nickname-tip"
+      :class="`is-${nicknameTip.type}`"
+      role="status"
+      aria-live="polite"
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path v-if="nicknameTip.type === 'success'" d="m8 12 2.7 2.7L16.5 9" />
+        <template v-else>
+          <path d="M12 7v6" />
+          <path d="M12 16.5v.1" />
+        </template>
+      </svg>
+      <span>{{ nicknameTip.message }}</span>
+    </div>
+  </Transition>
+
   <h1>个人中心</h1>
 
   <div v-if="errorMsg" class="form-error">{{ errorMsg }}</div>
@@ -306,6 +343,60 @@ onMounted(load);
   text-align: center;
   color: $text-muted;
   font-size: 0.15rem;
+}
+
+.nickname-tip {
+  position: fixed;
+  z-index: 1000;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.08rem;
+  max-width: calc(100vw - 0.32rem);
+  padding: 0.1rem 0.16rem;
+  border: 0.01rem solid;
+  border-radius: 0.14rem;
+  box-shadow: 0 0.06rem 0.2rem rgb(60 76 89 / 14%);
+  transform: translate(-50%, -50%);
+  font-size: 0.14rem;
+  font-weight: 700;
+  line-height: 1.4;
+
+  svg {
+    flex: 0 0 auto;
+    width: 0.2rem;
+    height: 0.2rem;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &.is-success {
+    border-color: #bfe8d9;
+    background: #effcf7;
+    color: #248f78;
+  }
+
+  &.is-error {
+    border-color: #f3c5bb;
+    background: #fff4f1;
+    color: #d9534f;
+  }
+}
+
+.nickname-tip-enter-active,
+.nickname-tip-leave-active {
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.nickname-tip-enter-from,
+.nickname-tip-leave-to {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 0.08rem));
 }
 
 .card {
@@ -559,9 +650,10 @@ onMounted(load);
 }
 
 .record-config {
-  font-size: 0.15rem;
+  font-size: 0.13rem;
   font-weight: 600;
   color: $text-main;
+  white-space: nowrap;
 }
 
 .record-time {

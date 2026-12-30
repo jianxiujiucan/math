@@ -72,7 +72,7 @@ test('加减乘除混合保留范围和进位/退位，三个数置灰且固定�
   page.onTypeChange({ detail: { value: 'mixed' } })
   page.onRangeChange({ detail: { value: 20 } })
   page.onOperandsChange({ detail: { value: 3 } })
-  page.onCarryChange({ detail: { value: ['carry'] } })
+  page.onCarryToggle()
   page.start()
 
   assert.equal(page.data.isAddSub, true)

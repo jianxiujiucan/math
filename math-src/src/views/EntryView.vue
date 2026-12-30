@@ -67,7 +67,7 @@ function switchTab(t: "login" | "register") {
 
   <div v-if="!auth.state.user" class="guest-row">
     <button class="guest-btn" @click="router.push('/setup')">
-      <span>访客模式，先试一试</span><span aria-hidden="true">→</span>
+      <span>访客模式，先试一试</span>
     </button>
   </div>
   <p class="entry-footer">适合小学一、二年级 · 每天进步一点点</p>
@@ -241,12 +241,6 @@ function switchTab(t: "login" | "register") {
   font-weight: 700;
   box-shadow: 0 0.04rem 0 rgba(119, 94, 58, 0.06);
   cursor: pointer;
-
-  span:last-child {
-    color: $coral;
-    font-size: 0.18rem;
-    line-height: 1;
-  }
 }
 
 .entry-footer {

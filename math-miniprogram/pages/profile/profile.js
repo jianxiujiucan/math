@@ -139,7 +139,9 @@ Page({
       })
       wx.showToast({ title: '昵称已更新', icon: 'success' })
     } catch (error) {
-      this.setData({ nicknameError: error.message || '昵称保存失败，请稍后再试' })
+      const message = error.message || '用户名修改失败，请稍后再试'
+      this.setData({ nicknameError: message })
+      wx.showToast({ title: message, icon: 'none', duration: 2400 })
     } finally {
       this.setData({ nicknameSaving: false })
     }

@@ -65,8 +65,8 @@ Page({
     this.setData({ operands: Number(event.detail.value) })
   },
 
-  onCarryChange(event) {
-    this.setData({ carry: event.detail.value.length > 0 })
+  onCarryToggle() {
+    this.setData({ carry: !this.data.carry })
   },
 
   start() {

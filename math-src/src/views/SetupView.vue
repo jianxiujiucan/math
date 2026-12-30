@@ -2,6 +2,7 @@
 import { computed, reactive, watch } from "vue";
 import { useRouter } from "vue-router";
 import PillGroup, { type PillOption } from "@/components/PillGroup.vue";
+import { useAuthStore } from "@/stores/auth";
 import { useQuizStore } from "@/stores/quiz";
 import { opTypeOptions } from "@/utils/options";
 import type {
@@ -13,6 +14,7 @@ import type {
 } from "@/types/quiz";
 
 const router = useRouter();
+const auth = useAuthStore();
 const store = useQuizStore();
 
 const countOptions: PillOption<CountOption>[] = [
@@ -138,14 +140,40 @@ function start() {
 
     <div v-show="isAddSub" class="option-group">
       <label class="checkbox-label" for="carry-checkbox">
-        <input id="carry-checkbox" v-model="form.carry" type="checkbox" />
+        <input
+          id="carry-checkbox"
+          v-model="form.carry"
+          class="checkbox-input"
+          type="checkbox"
+        />
+        <span class="checkbox-control" aria-hidden="true">
+          <svg
+            v-if="form.carry"
+            class="checkbox-check"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              d="M3.2 8.2 6.6 11.4 12.8 4.7"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
         <span>进位 / 退位练习（加大出题概率）</span>
       </label>
     </div>
 
     <button class="primary-btn start-btn" @click="start">
-      <span>开始挑战</span><span class="start-arrow" aria-hidden="true">→</span>
+      <span>开始挑战</span>
     </button>
+    <div v-if="!auth.state.token" class="guest-back">
+      <button type="button" class="link-btn" @click="router.push('/')">
+        返回登录页
+      </button>
+    </div>
   </div>
 </template>
 
@@ -360,13 +388,41 @@ function start() {
   color: $text-main;
   cursor: pointer;
   user-select: none;
+}
 
-  input {
-    width: 0.18rem;
-    height: 0.18rem;
-    accent-color: $primary;
-    cursor: pointer;
-  }
+.checkbox-input {
+  position: absolute;
+  width: 0.01rem;
+  height: 0.01rem;
+  margin: 0;
+  opacity: 0;
+}
+
+.checkbox-control {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 0.2rem;
+  height: 0.2rem;
+  border: 0.015rem solid #d9cdb8;
+  border-radius: 0.055rem;
+  background: #fff;
+  color: $primary;
+  transition: border-color 0.15s ease;
+}
+
+.checkbox-input:checked + .checkbox-control {
+  border-color: $primary;
+}
+
+.checkbox-input:focus-visible + .checkbox-control {
+  outline: 0.025rem solid #a9d5f5;
+  outline-offset: 0.02rem;
+}
+
+.checkbox-check {
+  width: 0.15rem;
+  height: 0.15rem;
 }
 
 .start-btn {
@@ -377,9 +433,20 @@ function start() {
   margin-top: 0.06rem;
 }
 
-.start-arrow {
-  font-size: 0.2rem;
-  line-height: 1;
+.guest-back {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.04rem;
+  padding: 0.2rem 0 0;
+  line-height: 1.4;
+
+  .link-btn {
+    min-height: 0;
+    padding: 0;
+    color: $text-muted;
+    font-size: 0.12rem;
+    line-height: 1.4;
+  }
 }
 
 .setup-tip {

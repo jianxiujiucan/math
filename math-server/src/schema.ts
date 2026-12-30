@@ -91,6 +91,10 @@ export const schemaMigrationStatements: SchemaMigration[] = [
     ignoreErrorCodes: ['ER_DUP_FIELDNAME'],
   },
   {
+    // CREATE TABLE IF NOT EXISTS 不会升级旧库的 ENUM 字段。
+    sql: 'ALTER TABLE quiz_sessions MODIFY COLUMN op_type VARCHAR(8) NOT NULL',
+  },
+  {
     // 旧版本由 MySQL 自动命名唯一的 op_type CHECK。
     sql: 'ALTER TABLE quiz_sessions DROP CHECK quiz_sessions_chk_1',
     ignoreErrorCodes: ['ER_CHECK_CONSTRAINT_NOT_FOUND'],

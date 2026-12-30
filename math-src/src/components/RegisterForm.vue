@@ -108,7 +108,7 @@ async function submit() {
 
 <template>
   <form class="register-form" @submit.prevent="submit">
-    <div v-if="errorMsg" class="form-error">{{ errorMsg }}</div>
+    <div v-if="errorMsg" class="field-msg" role="alert">{{ errorMsg }}</div>
 
     <div class="form-item">
       <label class="form-label" for="reg-username">用户名</label>
